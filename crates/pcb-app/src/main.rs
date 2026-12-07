@@ -21,7 +21,7 @@ rust_i18n::i18n!("locales", fallback = "en");
 
 actions!(pcb_app, [Quit]);
 
-const APP_NAME: &str = "PoE Currency Blocker";
+const APP_NAME: &str = "POE Currency Blocker";
 
 fn main() {
     application().with_assets(Assets).run(|cx: &mut App| {

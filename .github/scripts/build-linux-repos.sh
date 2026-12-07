@@ -44,7 +44,7 @@ cat >poe-currency-blocker.flatpakref <<EOF
 [Flatpak Ref]
 Name=io.github.xlanstar.poe-currency-blocker
 Branch=stable
-Title=PoE Currency Blocker
+Title=POE Currency Blocker
 Url=$url/flatpak
 RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo
 IsRuntime=false

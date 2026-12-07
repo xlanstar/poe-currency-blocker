@@ -12,6 +12,7 @@
 
 ### Changed
 
+- App 名稱改為 POE Currency Blocker（macOS `POE Currency Blocker.app`）。
 - 安裝檔改名為 `poe-currency-blocker-<os>-<arch>.<ext>`，見 `docs/release.md`。
 
 ### Fixed

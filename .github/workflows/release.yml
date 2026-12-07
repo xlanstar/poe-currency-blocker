@@ -51,7 +51,13 @@ jobs:
           key="$RUNNER_TEMP/AuthKey.p8"
           printf '%s\n' "$APPLE_API_PRIVATE_KEY" > "$key"
           echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
-      - run: cargo packager --release -p pcb-app --formats "${{ matrix.formats }}"
+      # Retry: hdiutil on GitHub macOS runners intermittently fails to eject the DMG ("Resource busy").
+      - run: |
+          for attempt in 1 2 3; do
+            cargo packager --release -p pcb-app --formats "${{ matrix.formats }}" && exit 0
+            echo "::warning::cargo packager failed (attempt $attempt)"
+          done
+          exit 1
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
