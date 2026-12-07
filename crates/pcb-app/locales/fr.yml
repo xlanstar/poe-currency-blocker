@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "Quitter %{app}"
+pattern:
+  title: Motif
+  hint: Même syntaxe que la barre de recherche du jeu
+  guard: Protection
+recent:
+  title: Récents
+  empty: Les motifs apparaissent ici une fois la protection activée
+  pin: Épingler en haut
+  unpin: Désépingler
+  remove: Supprimer
+status:
+  off: Activez l’interrupteur pour lancer la protection
+  waiting: En attente d’un Maj-clic
+  unmatched: Aucune correspondance, clic transmis
+  matched: Correspondance, clics bloqués jusqu’au relâchement de Maj
+  unlocked: Déverrouillé
+  bypassed: Contourné, clic transmis sans vérification
+  no_item: Aucun texte d’objet copié, clic transmis
+  not_updated: Objet pas encore mis à jour, clic annulé
+  failed: "%{error}, clic annulé"
+error:
+  pattern_empty: Le motif est vide
+  invalid_regex: "Motif invalide : %{error}"
+  hook: "Impossible d’intercepter les entrées globales : %{error}"
+  simulate: "Impossible de simuler l’entrée : %{error}"
+  clipboard: "Impossible d’accéder au presse-papiers : %{error}"
+language:
+  name: Français

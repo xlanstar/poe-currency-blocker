@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "Encerrar %{app}"
+pattern:
+  title: Padrão
+  hint: Mesma sintaxe da caixa de busca do jogo
+  guard: Proteção
+recent:
+  title: Recentes
+  empty: Os padrões aparecem aqui depois que você ativa a proteção
+  pin: Fixar no topo
+  unpin: Desafixar
+  remove: Remover
+status:
+  off: Ative o interruptor para começar a proteger
+  waiting: Aguardando Shift + clique
+  unmatched: Sem correspondência, clique liberado
+  matched: Correspondência, cliques bloqueados até soltar o Shift
+  unlocked: Desbloqueado
+  bypassed: Ignorado, clique liberado sem verificação
+  no_item: Nenhum texto de item copiado, clique liberado
+  not_updated: Item ainda não atualizado, clique descartado
+  failed: "%{error}, clique descartado"
+error:
+  pattern_empty: O padrão está vazio
+  invalid_regex: "Padrão inválido: %{error}"
+  hook: "Falha ao capturar a entrada global: %{error}"
+  simulate: "Falha ao simular a entrada: %{error}"
+  clipboard: "Falha ao acessar a área de transferência: %{error}"
+language:
+  name: Português (Brasil)

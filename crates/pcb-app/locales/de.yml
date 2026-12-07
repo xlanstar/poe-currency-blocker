@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "%{app} beenden"
+pattern:
+  title: Muster
+  hint: Gleiche Syntax wie das Suchfeld im Spiel
+  guard: Schutz
+recent:
+  title: Zuletzt
+  empty: Muster erscheinen hier, sobald du den Schutz einschaltest
+  pin: Oben anheften
+  unpin: Lösen
+  remove: Entfernen
+status:
+  off: Schalter einschalten, um den Schutz zu starten
+  waiting: Warte auf Shift-Klick
+  unmatched: Kein Treffer, Klick durchgelassen
+  matched: Treffer, Klicks blockiert bis Shift losgelassen wird
+  unlocked: Entsperrt
+  bypassed: Umgangen, Klick ungeprüft durchgelassen
+  no_item: Kein Gegenstandstext kopiert, Klick durchgelassen
+  not_updated: Gegenstand noch nicht aktualisiert, Klick verworfen
+  failed: "%{error}, Klick verworfen"
+error:
+  pattern_empty: Muster ist leer
+  invalid_regex: "Ungültiges Muster: %{error}"
+  hook: "Globale Eingabe konnte nicht abgefangen werden: %{error}"
+  simulate: "Eingabe konnte nicht simuliert werden: %{error}"
+  clipboard: "Zugriff auf die Zwischenablage fehlgeschlagen: %{error}"
+language:
+  name: Deutsch

@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "%{app} を終了"
+pattern:
+  title: パターン
+  hint: ゲーム内検索ボックスと同じ構文
+  guard: ガード
+recent:
+  title: 最近
+  empty: ガードをオンにするとパターンがここに表示されます
+  pin: 先頭に固定
+  unpin: 固定を解除
+  remove: 削除
+status:
+  off: スイッチをオンにしてガードを開始
+  waiting: Shift クリックを待機中
+  unmatched: 不一致、クリックを通過
+  matched: 一致、Shift を離すまでクリックをブロック
+  unlocked: ロック解除
+  bypassed: チェックせずにクリックを通過
+  no_item: アイテムのテキストをコピーできず、クリックを通過
+  not_updated: アイテムが未更新のため、クリックを破棄
+  failed: "%{error}、クリックを破棄"
+error:
+  pattern_empty: パターンが空です
+  invalid_regex: "無効なパターン: %{error}"
+  hook: "グローバル入力をフックできません: %{error}"
+  simulate: "入力をシミュレートできません: %{error}"
+  clipboard: "クリップボードにアクセスできません: %{error}"
+language:
+  name: 日本語

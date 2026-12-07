@@ -1,0 +1,32 @@
+_version: 1
+menu:
+  quit: "Quit %{app}"
+pattern:
+  title: Pattern
+  placeholder: '"Merciless|Tyrannical" "!of the Lynx"'
+  hint: Same syntax as the in-game search box
+  guard: Guard
+recent:
+  title: Recent
+  empty: Patterns appear here after you turn on the guard
+  pin: Pin to top
+  unpin: Unpin
+  remove: Remove
+status:
+  off: Turn on the switch to start guarding
+  waiting: Waiting for a Shift-click
+  unmatched: Unmatched, click passed
+  matched: Matched, clicks blocked until Shift is released
+  unlocked: Unlocked
+  bypassed: Bypassed, click passed unchecked
+  no_item: No item text copied, click passed
+  not_updated: Item not updated yet, click dropped
+  failed: "%{error}, click dropped"
+error:
+  pattern_empty: Pattern is empty
+  invalid_regex: "Invalid pattern: %{error}"
+  hook: "Failed to hook global input: %{error}"
+  simulate: "Failed to simulate input: %{error}"
+  clipboard: "Failed to access clipboard: %{error}"
+language:
+  name: English

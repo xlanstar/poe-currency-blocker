@@ -1,0 +1,51 @@
+[package]
+name = "pcb-app"
+description = "Path of Exile crafting click guard (desktop app)"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+pcb-core.workspace = true
+async-channel.workspace = true
+dirs.workspace = true
+gpui.workspace = true
+gpui-component.workspace = true
+gpui-kit-assets.workspace = true
+rust-i18n.workspace = true
+sys-locale.workspace = true
+
+[build-dependencies]
+embed-resource.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { workspace = true, features = ["wayland", "x11"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+gpui_platform = { workspace = true, features = ["font-kit"] }
+
+[package.metadata.packager]
+product-name = "PoE Currency Blocker"
+identifier = "io.github.xlanstar.poe-currency-blocker"
+category = "Utility"
+icons = [
+    "resources/icons/*.png",
+    "resources/icons/icon.icns",
+    "resources/icons/icon.ico",
+]
+out-dir = "../../target/packager"
+before-packaging-command = "cargo build --release --locked -p pcb-app -p pcb"
+binaries = [{ path = "pcb-app", main = true }, { path = "pcb" }]
+
+[package.metadata.packager.deb]
+depends = ["libx11-6", "libxi6", "libxtst6"]
+
+[package.metadata.packager.macos]
+signing-identity = "Developer ID Application: PENG HUAN CHENG (LJJN3L2PS6)"
+
+[lints]
+workspace = true

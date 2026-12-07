@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "Salir de %{app}"
+pattern:
+  title: Patrón
+  hint: Misma sintaxis que el buscador del juego
+  guard: Protección
+recent:
+  title: Recientes
+  empty: Los patrones aparecen aquí al activar la protección
+  pin: Fijar arriba
+  unpin: Desfijar
+  remove: Eliminar
+status:
+  off: Activa el interruptor para empezar a proteger
+  waiting: Esperando Shift + clic
+  unmatched: Sin coincidencia, clic permitido
+  matched: Coincidencia, clics bloqueados hasta soltar Shift
+  unlocked: Desbloqueado
+  bypassed: Omitido, clic permitido sin comprobar
+  no_item: No se copió texto del objeto, clic permitido
+  not_updated: Objeto aún no actualizado, clic descartado
+  failed: "%{error}, clic descartado"
+error:
+  pattern_empty: El patrón está vacío
+  invalid_regex: "Patrón no válido: %{error}"
+  hook: "No se pudo capturar la entrada global: %{error}"
+  simulate: "No se pudo simular la entrada: %{error}"
+  clipboard: "No se pudo acceder al portapapeles: %{error}"
+language:
+  name: Español

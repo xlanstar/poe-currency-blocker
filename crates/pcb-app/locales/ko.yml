@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "%{app} 종료"
+pattern:
+  title: 패턴
+  hint: 게임 내 검색창과 같은 문법
+  guard: 보호
+recent:
+  title: 최근
+  empty: 보호를 켜면 패턴이 여기에 표시됩니다
+  pin: 맨 위에 고정
+  unpin: 고정 해제
+  remove: 삭제
+status:
+  off: 스위치를 켜서 보호를 시작하세요
+  waiting: Shift 클릭 대기 중
+  unmatched: 불일치, 클릭 통과
+  matched: 일치, Shift를 뗄 때까지 클릭 차단
+  unlocked: 잠금 해제됨
+  bypassed: 검사 없이 클릭 통과
+  no_item: 복사된 아이템 텍스트 없음, 클릭 통과
+  not_updated: 아이템이 아직 갱신되지 않음, 클릭 무시
+  failed: "%{error}, 클릭 무시"
+error:
+  pattern_empty: 패턴이 비어 있습니다
+  invalid_regex: "잘못된 패턴: %{error}"
+  hook: "전역 입력 후킹 실패: %{error}"
+  simulate: "입력 시뮬레이션 실패: %{error}"
+  clipboard: "클립보드 접근 실패: %{error}"
+language:
+  name: 한국어

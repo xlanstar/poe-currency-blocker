@@ -1,0 +1,32 @@
+_version: 1
+menu:
+  quit: "結束 %{app}"
+pattern:
+  title: 比對字串
+  placeholder: '"放大的|野蠻人的" "!著迷的"'
+  hint: 語法同遊戲內搜尋框
+  guard: 保護
+recent:
+  title: 最近使用
+  empty: 啟動保護後，用過的比對字串會顯示在這裡
+  pin: 置頂
+  unpin: 取消置頂
+  remove: 移除
+status:
+  off: 開啟開關以開始保護
+  waiting: 等待 Shift 點擊
+  unmatched: 未匹配，已放行點擊
+  matched: 已匹配，放開 Shift 前阻擋點擊
+  unlocked: 已解除鎖定
+  bypassed: 已略過檢查，直接放行點擊
+  no_item: 未複製到物品文字，已放行點擊
+  not_updated: 物品尚未更新，已丟棄點擊
+  failed: "%{error}，已丟棄點擊"
+error:
+  pattern_empty: 比對字串為空
+  invalid_regex: "無效的比對字串：%{error}"
+  hook: "無法掛載全域輸入：%{error}"
+  simulate: "無法模擬輸入：%{error}"
+  clipboard: "無法存取剪貼簿：%{error}"
+language:
+  name: 繁體中文

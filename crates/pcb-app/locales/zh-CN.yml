@@ -1,0 +1,31 @@
+_version: 1
+menu:
+  quit: "退出 %{app}"
+pattern:
+  title: 匹配字符串
+  hint: 语法同游戏内搜索框
+  guard: 保护
+recent:
+  title: 最近使用
+  empty: 开启保护后，用过的匹配字符串会显示在这里
+  pin: 置顶
+  unpin: 取消置顶
+  remove: 移除
+status:
+  off: 打开开关以开始保护
+  waiting: 等待 Shift 点击
+  unmatched: 未匹配，已放行点击
+  matched: 已匹配，松开 Shift 前阻挡点击
+  unlocked: 已解除锁定
+  bypassed: 已跳过检查，直接放行点击
+  no_item: 未复制到物品文本，已放行点击
+  not_updated: 物品尚未更新，已丢弃点击
+  failed: "%{error}，已丢弃点击"
+error:
+  pattern_empty: 匹配字符串为空
+  invalid_regex: "无效的匹配字符串：%{error}"
+  hook: "无法挂接全局输入：%{error}"
+  simulate: "无法模拟输入：%{error}"
+  clipboard: "无法访问剪贴板：%{error}"
+language:
+  name: 简体中文
