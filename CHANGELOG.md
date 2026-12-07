@@ -4,9 +4,19 @@
 
 ## Unreleased
 
+## [0.1.1] - 2026-12-08
+
+### Added
+
+- Linux 可用 APT、AUR（`poe-currency-blocker-bin`）、Flatpak 指令安裝並隨套件管理員更新，見 `README.md`。
+
 ### Changed
 
 - 安裝檔改名為 `poe-currency-blocker-<os>-<arch>.<ext>`，見 `docs/release.md`。
+
+### Fixed
+
+- `.deb` 套件名稱由 `po-e-currency-blocker` 改為 `poe-currency-blocker`，並補齊系統依賴；已安裝 0.1.0 `.deb` 者請先 `sudo apt remove po-e-currency-blocker`。
 
 ## [0.1.0] - 2026-12-07
 

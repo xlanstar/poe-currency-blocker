@@ -42,7 +42,9 @@ before-packaging-command = "cargo build --release --locked -p pcb-app -p pcb"
 binaries = [{ path = "pcb-app", main = true }, { path = "pcb" }]
 
 [package.metadata.packager.deb]
-depends = ["libx11-6", "libxi6", "libxtst6"]
+package-name = "poe-currency-blocker"
+section = "utils"
+depends = ["libx11-6", "libxi6", "libxtst6", "libxcb1", "libxkbcommon0", "libxkbcommon-x11-0", "libvulkan1"]
 
 [package.metadata.packager.macos]
 signing-identity = "Developer ID Application: PENG HUAN CHENG (LJJN3L2PS6)"

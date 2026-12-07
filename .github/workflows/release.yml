@@ -120,12 +120,8 @@ jobs:
           path: tap
       - name: Render cask
         run: |
-          sha() { sha256sum "dist/poe-currency-blocker-macos-$1.dmg" | cut -d' ' -f1; }
           mkdir -p tap/Casks
-          sed -e "s/@VERSION@/${VERSION#v}/" \
-              -e "s/@SHA256_AARCH64@/$(sha aarch64)/" \
-              -e "s/@SHA256_X86_64@/$(sha x86_64)/" \
-              .github/homebrew/poe-currency-blocker.rb > tap/Casks/poe-currency-blocker.rb
+          .github/scripts/render-template.sh .github/homebrew/poe-currency-blocker.rb macos .dmg > tap/Casks/poe-currency-blocker.rb
       - name: Push to tap
         working-directory: tap
         run: |
@@ -135,3 +131,86 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "poe-currency-blocker ${VERSION#v}"
           git push
+
+  aur:
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-linux-*
+          path: dist
+          merge-multiple: true
+      - run: .github/scripts/render-template.sh .github/aur/PKGBUILD linux .deb > PKGBUILD
+      - uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
+        with:
+          pkgname: poe-currency-blocker-bin
+          pkgbuild: PKGBUILD
+          commit_username: github-actions[bot]
+          commit_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: poe-currency-blocker ${{ github.ref_name }}
+          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+
+  flatpak:
+    name: flatpak (${{ matrix.arch }})
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-24.04, arch: x86_64 }
+          - { os: ubuntu-24.04-arm, arch: aarch64 }
+    runs-on: ${{ matrix.os }}
+    env:
+      APP_ID: io.github.xlanstar.poe-currency-blocker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-linux-*
+          path: dist
+          merge-multiple: true
+      - run: .github/scripts/render-template.sh ".github/flatpak/$APP_ID.yml" linux .deb > "$APP_ID.yml"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - run: |
+          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+            --default-branch=stable --repo=repo build "$APP_ID.yml"
+          flatpak build-bundle repo "poe-currency-blocker-linux-${{ matrix.arch }}.flatpak" "$APP_ID" stable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flatpak-linux-${{ matrix.arch }}
+          path: "*.flatpak"
+          if-no-files-found: error
+
+  pages:
+    needs: flatpak
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "*-linux-*"
+          path: dist
+          merge-multiple: true
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils flatpak ostree
+      - run: .github/scripts/build-linux-repos.sh dist site
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.REPO_GPG_PRIVATE_KEY }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

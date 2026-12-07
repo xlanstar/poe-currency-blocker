@@ -4838,7 +4838,7 @@ dependencies = [
 
 [[package]]
 name = "pcb"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -4847,7 +4847,7 @@ dependencies = [
 
 [[package]]
 name = "pcb-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-channel",
  "dirs 7.0.0",
@@ -4863,7 +4863,7 @@ dependencies = [
 
 [[package]]
 name = "pcb-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arboard",
  "monio",

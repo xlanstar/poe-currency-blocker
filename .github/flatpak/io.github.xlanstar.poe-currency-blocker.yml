@@ -1,0 +1,29 @@
+id: io.github.xlanstar.poe-currency-blocker
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: pcb-app
+rename-desktop-file: pcb-app.desktop
+rename-icon: pcb-app
+finish-args:
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+modules:
+  - name: poe-currency-blocker
+    buildsystem: simple
+    build-commands:
+      - ar x package.deb
+      - tar -xf data.tar.*
+      - cp -r usr/. "$FLATPAK_DEST"
+    sources:
+      - type: file
+        only-arches: [x86_64]
+        url: https://github.com/xlanstar/poe-currency-blocker/releases/download/v@VERSION@/poe-currency-blocker-linux-x86_64.deb
+        sha256: "@SHA256_X86_64@"
+        dest-filename: package.deb
+      - type: file
+        only-arches: [aarch64]
+        url: https://github.com/xlanstar/poe-currency-blocker/releases/download/v@VERSION@/poe-currency-blocker-linux-aarch64.deb
+        sha256: "@SHA256_AARCH64@"
+        dest-filename: package.deb
