@@ -17,7 +17,7 @@
 | Windows（x86_64） | NSIS `-setup.exe` |
 | Linux（x86_64、aarch64） | `.deb`、`.AppImage` |
 
-檔名為 `poe-currency-blocker-<target>.<ext>`，另附 `SHA256SUMS`。
+檔名為 `poe-currency-blocker-<os>-<arch>.<ext>`（如 `poe-currency-blocker-linux-x86_64.deb`），另附 `SHA256SUMS`。
 
 ## macOS 簽章與公證
 

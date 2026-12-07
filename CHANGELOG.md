@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Changed
+
+- 安裝檔改名為 `poe-currency-blocker-<os>-<arch>.<ext>`，見 `docs/release.md`。
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

@@ -5,7 +5,7 @@ cask "poe-currency-blocker" do
   sha256 arm:   "@SHA256_AARCH64@",
          intel: "@SHA256_X86_64@"
 
-  url "https://github.com/xlanstar/poe-currency-blocker/releases/download/v#{version}/poe-currency-blocker-#{arch}-apple-darwin.dmg"
+  url "https://github.com/xlanstar/poe-currency-blocker/releases/download/v#{version}/poe-currency-blocker-macos-#{arch}.dmg"
   name "PoE Currency Blocker"
   desc "Path of Exile crafting click guard"
   homepage "https://github.com/xlanstar/poe-currency-blocker"

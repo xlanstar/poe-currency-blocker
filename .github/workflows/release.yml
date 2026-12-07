@@ -10,16 +10,16 @@ env:
 
 jobs:
   package:
-    name: package (${{ matrix.target }})
+    name: package (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, target: aarch64-apple-darwin, formats: dmg }
-          - { os: macos-15-intel, target: x86_64-apple-darwin, formats: dmg }
-          - { os: windows-latest, target: x86_64-pc-windows-msvc, formats: nsis }
-          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, formats: "deb,appimage" }
-          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, formats: "deb,appimage" }
+          - { os: macos-latest, platform: macos-aarch64, formats: dmg }
+          - { os: macos-15-intel, platform: macos-x86_64, formats: dmg }
+          - { os: windows-latest, platform: windows-x86_64, formats: nsis }
+          - { os: ubuntu-22.04, platform: linux-x86_64, formats: "deb,appimage" }
+          - { os: ubuntu-22.04-arm, platform: linux-aarch64, formats: "deb,appimage" }
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -71,12 +71,12 @@ jobs:
               *.deb) suffix=.deb ;;
               *.AppImage) suffix=.AppImage ;;
             esac
-            cp "$f" "dist/poe-currency-blocker-${{ matrix.target }}$suffix"
+            cp "$f" "dist/poe-currency-blocker-${{ matrix.platform }}$suffix"
           done
           ls dist
       - uses: actions/upload-artifact@v4
         with:
-          name: package-${{ matrix.target }}
+          name: package-${{ matrix.platform }}
           path: dist/*
           if-no-files-found: error
 
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: package-*-apple-darwin
+          pattern: package-macos-*
           path: dist
           merge-multiple: true
       - uses: actions/checkout@v4
@@ -120,7 +120,7 @@ jobs:
           path: tap
       - name: Render cask
         run: |
-          sha() { sha256sum "dist/poe-currency-blocker-$1-apple-darwin.dmg" | cut -d' ' -f1; }
+          sha() { sha256sum "dist/poe-currency-blocker-macos-$1.dmg" | cut -d' ' -f1; }
           mkdir -p tap/Casks
           sed -e "s/@VERSION@/${VERSION#v}/" \
               -e "s/@SHA256_AARCH64@/$(sha aarch64)/" \
