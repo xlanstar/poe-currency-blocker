@@ -32,6 +32,13 @@ jobs:
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
         run: .github/scripts/install-linux-deps.sh
+      # cargo-packager caches AppRun as 0764; appimagetool rejects AppRun not executable by all users.
+      - name: Prefetch AppRun
+        if: runner.os == 'Linux'
+        run: |
+          apprun=~/.cache/.cargo-packager/AppImage/AppRun-$(uname -m)
+          curl -fsSL --create-dirs -o "$apprun" "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-$(uname -m)"
+          chmod 755 "$apprun"
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@v2
         with:
