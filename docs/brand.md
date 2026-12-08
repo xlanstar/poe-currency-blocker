@@ -35,9 +35,19 @@ Inter Display（Wordmark、標題）、Menlo（pattern、標籤、CLI）。App �
 | `crates/pcb-app/resources/icons/icon.svg` | App Icon 原稿（macOS 1024 格線） |
 | `crates/pcb-app/resources/icons/*.png` `icon.icns` `icon.ico` | 打包用圖示，由原稿產生 |
 | `docs/brand/overview.svg` `overview.webp` | 品牌總覽，由 `scripts/brand-overview.py` 產生 |
+| `docs/brand/hero.svg` `hero.webp` | README 橫幅，由 `scripts/brand-hero.py` 產生 |
+| `docs/brand/app.png` | 橫幅用的 App 截圖，由 `scripts/app-screenshot.sh` 產生 |
+
+`scripts/brand.py` 為各圖共用的色彩、字體與元件。
 
 修改 `mark.svg` 後需同步 `logo.svg` 與 `icon.svg` 的路徑，再重新產生點陣檔：
 
 ```sh
 scripts/render-brand.sh   # 需要 python3、rsvg-convert、ImageMagick、iconutil（macOS）
+```
+
+App 介面改變後重拍截圖再執行上面的指令。需在 macOS 深色模式下執行，終端機需有「螢幕錄製」與「輔助使用」權限：
+
+```sh
+scripts/app-screenshot.sh
 ```

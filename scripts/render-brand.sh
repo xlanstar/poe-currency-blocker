@@ -21,5 +21,7 @@ done
 iconutil -c icns "$iconset" -o "$icons/icon.icns"
 magick "$iconset"/icon_{16x16,32x32,32x32@2x,128x128,256x256}.png "$icons/icon.ico"
 
-python3 scripts/brand-overview.py
-rsvg-convert -z 2 docs/brand/overview.svg | magick - -quality 85 docs/brand/overview.webp
+for board in overview hero; do
+  python3 "scripts/brand-$board.py"
+  rsvg-convert -z 2 "docs/brand/$board.svg" | magick - -quality 85 "docs/brand/$board.webp"
+done

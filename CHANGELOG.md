@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Changed
+
+- README 頂部改為含 App 截圖的品牌橫幅，見 `docs/brand.md`。
+
 ## [0.1.1] - 2026-12-08
 
 ### Added

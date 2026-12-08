@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/brand/mark.svg" width="96" alt=""></p>
+![POE Currency Blocker](docs/brand/hero.webp)
 
 # poe-currency-blocker
 
