@@ -6,8 +6,6 @@ Path of Exile 製作點擊保護。按住 Shift 連續點擊通貨製作時，�
 
 ## 安裝
 
-安裝檔同時包含 App 與 CLI。
-
 ### macOS
 
 ```sh
@@ -16,7 +14,7 @@ brew install --cask xlanstar/tap/poe-currency-blocker
 
 ### Windows
 
-Windows（`-setup.exe`）請從 [GitHub Releases](https://github.com/xlanstar/poe-currency-blocker/releases) 下載。
+Windows 請從 [GitHub Releases](https://github.com/xlanstar/poe-currency-blocker/releases) 下載。
 
 ### Linux
 
