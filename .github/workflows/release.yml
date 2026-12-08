@@ -138,27 +138,6 @@ jobs:
           git commit -m "poe-currency-blocker ${VERSION#v}"
           git push
 
-  aur:
-    needs: release
-    if: ${{ !contains(github.ref_name, '-') }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: package-linux-*
-          path: dist
-          merge-multiple: true
-      - run: .github/scripts/render-template.sh .github/aur/PKGBUILD linux .deb > PKGBUILD
-      - uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
-        with:
-          pkgname: poe-currency-blocker-bin
-          pkgbuild: PKGBUILD
-          commit_username: github-actions[bot]
-          commit_email: 41898282+github-actions[bot]@users.noreply.github.com
-          commit_message: poe-currency-blocker ${{ github.ref_name }}
-          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
-
   flatpak:
     name: flatpak (${{ matrix.arch }})
     needs: release

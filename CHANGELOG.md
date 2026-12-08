@@ -8,7 +8,7 @@
 
 ### Added
 
-- Linux 可用 APT、AUR（`poe-currency-blocker-bin`）、Flatpak 指令安裝並隨套件管理員更新，見 `README.md`。
+- Linux 可用 APT、Flatpak 指令安裝並隨套件管理員更新，見 `README.md`。
 
 ### Changed
 

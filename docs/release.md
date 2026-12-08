@@ -8,7 +8,6 @@
 | `crates/pcb-app/resources/icons/` | App 圖示，見 [brand.md](brand.md) |
 | `.github/workflows/release.yml` | 推送 `v*` tag 觸發：打包 → 建立 Release → 更新安裝管道 |
 | `.github/homebrew/poe-currency-blocker.rb` | Cask 範本 |
-| `.github/aur/PKGBUILD` | AUR 範本 |
 | `.github/flatpak/io.github.xlanstar.poe-currency-blocker.yml` | Flatpak manifest 範本，打包 `.deb` 內容 |
 | `.github/scripts/render-template.sh` | 代入範本中的 `@...@` |
 | `.github/scripts/build-linux-repos.sh` | 產生簽章的 APT 與 Flatpak repo |
@@ -30,7 +29,6 @@
 | 管道 | 發布位置 |
 | --- | --- |
 | Homebrew Cask | `xlanstar/homebrew-tap` 的 `Casks/poe-currency-blocker.rb` |
-| AUR | [`poe-currency-blocker-bin`](https://aur.archlinux.org/packages/poe-currency-blocker-bin) |
 | APT | GitHub Pages `https://xlanstar.github.io/poe-currency-blocker/apt` |
 | Flatpak | GitHub Pages `https://xlanstar.github.io/poe-currency-blocker/flatpak`，runtime 來自 Flathub |
 
@@ -50,7 +48,6 @@ GitHub Pages 每次發布整站重建，只保留最新版本。`github-pages` e
 | `APPLE_API_KEY` | App Store Connect API Key ID |
 | `APPLE_API_ISSUER` | App Store Connect API Issuer ID |
 | `APPLE_API_PRIVATE_KEY` | API key 的 `.p8` 內容 |
-| `AUR_SSH_PRIVATE_KEY` | 已加入 AUR 帳號的 SSH 私鑰 |
 | `REPO_GPG_PRIVATE_KEY` | APT 與 Flatpak repo 簽章用的 GPG 私鑰（armored、無密碼），base64 後備份於維護者 macOS keychain 的 `xlanstar.poe-currency-blocker.repo-gpg-key` |
 
 ## 發布

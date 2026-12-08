@@ -20,7 +20,7 @@ Windows（`-setup.exe`）請從 [GitHub Releases](https://github.com/xlanstar/po
 
 ### Linux
 
-僅支援 X11，見 [docs/guard.md](docs/guard.md#平台需求)。安裝後隨套件管理員更新（`apt upgrade`、`yay -Syu`、`flatpak update`）。
+僅支援 X11，見 [docs/guard.md](docs/guard.md#平台需求)。安裝後隨套件管理員更新（`apt upgrade`、`flatpak update`）。
 
 Debian / Ubuntu：
 
@@ -28,12 +28,6 @@ Debian / Ubuntu：
 curl -fsSL https://xlanstar.github.io/poe-currency-blocker/poe-currency-blocker.gpg | sudo tee /usr/share/keyrings/poe-currency-blocker.gpg > /dev/null
 echo "deb [signed-by=/usr/share/keyrings/poe-currency-blocker.gpg] https://xlanstar.github.io/poe-currency-blocker/apt stable main" | sudo tee /etc/apt/sources.list.d/poe-currency-blocker.list
 sudo apt update && sudo apt install poe-currency-blocker
-```
-
-Arch Linux（AUR）：
-
-```sh
-yay -S poe-currency-blocker-bin
 ```
 
 Flatpak（CLI 為 `flatpak run --command=pcb io.github.xlanstar.poe-currency-blocker`）：
