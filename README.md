@@ -38,6 +38,14 @@ flatpak install --user https://xlanstar.github.io/poe-currency-blocker/poe-curre
 
 `.AppImage` 請從 [GitHub Releases](https://github.com/xlanstar/poe-currency-blocker/releases) 下載。
 
+## 用法
+
+1. 開啟桌面 App，或用 CLI `pcb <PATTERN>...`。
+2. 輸入 [pattern](docs/pattern.md)（可直接貼上遊戲或 [poe.re](https://poe.re) 產生的字串）並啟動保護。
+3. 遊戲中按住 Shift 連續點擊通貨製作；匹配時點擊會被阻擋，放開 Shift 解除。
+
+首次執行需要的權限見 [docs/guard.md](docs/guard.md#平台需求)，App 與 CLI 細節見 [docs/app.md](docs/app.md)、[docs/cli.md](docs/cli.md)。
+
 ## 開發
 
 見 [docs/development.md](docs/development.md)。
